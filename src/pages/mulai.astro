@@ -19,7 +19,7 @@ import { JENJANG, type Jenjang } from '../lib/buku';
 
     <section class="section" aria-labelledby="h-urutan">
       <h2 id="h-urutan">Urutan baca</h2>
-      <div class="levels" style="grid-template-columns:1fr">
+      <div class="levels mulai-levels" style="grid-template-columns:1fr">
         {(Object.keys(JENJANG) as Jenjang[]).map((j, i) => (
           <a class:list={['level-card', { 'is-featured': i === 0 }]} href={`/kurikulum/${j.toLowerCase()}/`}>
             <span class="lv">{j}</span>

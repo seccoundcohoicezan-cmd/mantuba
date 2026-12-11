@@ -1,5 +1,5 @@
 ---
-interface Props { name: 'search' | 'sun' | 'moon' | 'menu' | 'close' | 'book' | 'check' | 'flag' | 'layers' | 'phone' | 'heart' | 'arrow' | 'question' | 'bulb'; class?: string }
+interface Props { name: 'search' | 'sun' | 'moon' | 'menu' | 'close' | 'book' | 'check' | 'flag' | 'layers' | 'phone' | 'heart' | 'arrow' | 'question' | 'bulb' | 'home' | 'compass' | 'info' | 'text'; class?: string }
 const { name, class: cls } = Astro.props;
 const p: Record<Props['name'], string> = {
   search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
@@ -15,6 +15,10 @@ const p: Record<Props['name'], string> = {
   heart: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/>',
   arrow: '<path d="M5 12h14m-5-5 5 5-5 5"/>',
   question: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/>',
+  home: '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1v-9.5Z"/>',
+  compass: '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+  text: '<path d="M4 7V5h11v2M9.5 5v14M7 19h5M14 12v-1.5h7V12M17.5 10.5V19M16 19h3"/>',
   bulb: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.4.3.6.8.6 1.2v1h6v-1c0-.4.2-.9.6-1.2A6 6 0 0 0 12 3Z"/>',
 };
 ---

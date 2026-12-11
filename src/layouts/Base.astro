@@ -27,6 +27,13 @@ const aktif = (href: string) => {
   return h === '/' ? path === '/' : path === h || path.startsWith(h + '/') || (h === '/katalog' && path.startsWith('/buku'));
 };
 const lapor = tautanLapor();
+const tabs = [
+  { href: '/', label: 'Beranda', icon: 'home' },
+  { href: '/kurikulum/', label: 'Kurikulum', icon: 'layers' },
+  { href: '/katalog/', label: 'Cari', icon: 'search' },
+  { href: '/mulai/', label: 'Panduan', icon: 'compass' },
+  { href: '/tentang/', label: 'Tentang', icon: 'info' },
+] as const;
 const tahun = new Date().getFullYear();
 ---
 <!doctype html>
@@ -56,6 +63,8 @@ const tahun = new Date().getFullYear();
           var t = localStorage.getItem('mantuba:tema');
           if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
           document.documentElement.dataset.theme = t;
+          var u = [0.92, 1, 1.1, 1.22, 1.35][Number(localStorage.getItem('mantuba:ukuran') || 1)];
+          if (u) document.documentElement.style.setProperty('--read-scale', u);
         } catch (e) {}
       })();
     </script>
@@ -64,8 +73,11 @@ const tahun = new Date().getFullYear();
   <body>
     <a class="skip-link" href="#isi">Lewati ke isi</a>
     {!site.daftar_disahkan && (
-      <div class="notice" role="note">
-        <div class="wrap"><strong>Versi pratinjau.</strong> <span>{site.catatan_daftar}</span></div>
+      <div class="notice" role="note" id="notice">
+        <div class="wrap notice-inner">
+          <p><strong>Versi pratinjau.</strong> <span class="notice-long">{site.catatan_daftar}</span><span class="notice-short">Daftar buku belum disahkan.</span></p>
+          <button type="button" class="notice-close" aria-label="Tutup pemberitahuan">×</button>
+        </div>
       </div>
     )}
     <header class="site-header">
@@ -77,7 +89,7 @@ const tahun = new Date().getFullYear();
         <nav class="nav-desktop" aria-label="Menu utama">
           {nav.map((n) => <a href={n.href} aria-current={aktif(n.href) ? 'page' : undefined}>{n.label}</a>)}
         </nav>
-        <a href="/katalog/" class="icon-btn" aria-label="Cari buku"><Icon name="search" /></a>
+        <a href="/katalog/" class="icon-btn hide-mobile" aria-label="Cari buku"><Icon name="search" /></a>
         <button type="button" class="icon-btn theme-toggle" aria-label="Ganti mode terang/gelap">
           <Icon name="moon" class="icon-moon" /><Icon name="sun" class="icon-sun" />
         </button>
@@ -97,6 +109,14 @@ const tahun = new Date().getFullYear();
     <main id="isi">
       <slot />
     </main>
+
+    <nav class="tabbar" aria-label="Navigasi cepat">
+      {tabs.map((t) => (
+        <a href={t.href} aria-current={aktif(t.href) ? 'page' : undefined}>
+          <Icon name={t.icon} /><span>{t.label}</span>
+        </a>
+      ))}
+    </nav>
 
     <footer class="site-footer">
       <div class="wrap">

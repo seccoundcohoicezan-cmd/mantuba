@@ -90,7 +90,7 @@ const jenjang = (Object.keys(JENJANG) as Jenjang[]).map((j) => {
         </div>
         <a class="link-arrow" href="/katalog/">Buka katalog →</a>
       </div>
-      <div class="book-grid">
+      <div class="book-grid scroller">
         {rekomendasi.map((b) => <BookCard buku={b} />)}
       </div>
     </div>

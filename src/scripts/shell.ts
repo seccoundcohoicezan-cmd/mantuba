@@ -20,6 +20,13 @@ export function initShell() {
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { set(false); btn.focus(); } });
   }
 
+  const notice = document.getElementById('notice');
+  try { if (notice && sessionStorage.getItem('mantuba:notice') === 'tutup') notice.remove(); } catch { /* abaikan */ }
+  notice?.querySelector('.notice-close')?.addEventListener('click', () => {
+    notice.remove();
+    try { sessionStorage.setItem('mantuba:notice', 'tutup'); } catch { /* abaikan */ }
+  });
+
   tandaiDibaca();
 
   if ('serviceWorker' in navigator && location.protocol === 'https:') {

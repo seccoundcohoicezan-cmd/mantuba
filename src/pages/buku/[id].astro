@@ -72,6 +72,12 @@ const deskripsi = ada
               </button>
             )}
             {lapor && <a class="btn" href={lapor} target="_blank" rel="noopener"><Icon name="flag" /> Laporkan kesalahan</a>}
+            {ada && (
+              <div class="text-size" role="group" aria-label="Ukuran teks">
+                <button type="button" class="icon-btn" data-size="-1" aria-label="Perkecil teks">A−</button>
+                <button type="button" class="icon-btn" data-size="1" aria-label="Perbesar teks">A+</button>
+              </div>
+            )}
           </div>
         </div>
       </div>
@@ -132,9 +138,9 @@ const deskripsi = ada
           </div>
         )}
 
-        <nav class="btn-row no-print" aria-label="Buku lain di jenjang ini" style="justify-content:space-between;margin-top:2.5rem">
-          {sebelum ? <a class="btn btn-sm" href={urlBuku(sebelum)}>← {sebelum.data.judul}</a> : <span></span>}
-          {sesudah && <a class="btn btn-sm" href={urlBuku(sesudah)}>{sesudah.data.judul} →</a>}
+        <nav class="pager no-print" aria-label="Buku lain di jenjang ini">
+          {sebelum ? <a class="pager-link" href={urlBuku(sebelum)}><small>← Sebelumnya</small><span>{sebelum.data.judul}</span></a> : <span></span>}
+          {sesudah && <a class="pager-link next" href={urlBuku(sesudah)}><small>Berikutnya →</small><span>{sesudah.data.judul}</span></a>}
         </nav>
       </div>
     </article>
@@ -176,6 +182,19 @@ const deskripsi = ada
         url: location.pathname,
         waktu: Date.now(),
       });
+      // Ukuran teks ringkasan (tersimpan di perangkat), 5 tingkat.
+      const ukuran = [0.92, 1, 1.1, 1.22, 1.35];
+      let idx = 1;
+      try { idx = Number(localStorage.getItem('mantuba:ukuran') ?? 1); } catch { /* abaikan */ }
+      if (!(idx >= 0 && idx < ukuran.length)) idx = 1;
+      const pakai = () => {
+        document.documentElement.style.setProperty('--read-scale', String(ukuran[idx]));
+        try { localStorage.setItem('mantuba:ukuran', String(idx)); } catch { /* abaikan */ }
+      };
+      document.querySelectorAll<HTMLButtonElement>('.text-size [data-size]').forEach((b) =>
+        b.addEventListener('click', () => { idx = Math.min(ukuran.length - 1, Math.max(0, idx + Number(b.dataset.size))); pakai(); }),
+      );
+      pakai();
       const bar = document.getElementById('bar');
       const teks = document.getElementById('ringkasan');
       if (bar && teks) {
