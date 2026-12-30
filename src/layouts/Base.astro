@@ -2,7 +2,8 @@
 import '../styles/global.css';
 import site from '../data/site.json';
 import Icon from '../components/Icon.astro';
-import { tautanLapor } from '../lib/buku';
+import Donasi from '../components/Donasi.astro';
+import { tautanLapor, donasi } from '../lib/buku';
 
 interface Props {
   title?: string;
@@ -27,6 +28,7 @@ const aktif = (href: string) => {
   return h === '/' ? path === '/' : path === h || path.startsWith(h + '/') || (h === '/katalog' && path.startsWith('/buku'));
 };
 const lapor = tautanLapor();
+const adaDonasi = donasi() !== null;
 const tabs = [
   { href: '/', label: 'Beranda', icon: 'home' },
   { href: '/kurikulum/', label: 'Kurikulum', icon: 'layers' },
@@ -44,8 +46,8 @@ const tahun = new Date().getFullYear();
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0e0e0d" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f6faf8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b1714" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="/favicon.png" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
@@ -84,11 +86,12 @@ const tahun = new Date().getFullYear();
       <div class="wrap header-inner">
         <a href="/" class="brand" aria-label="Mantuba, ke beranda">
           <img class="logo-light" src="/images/logo-mantuba.png" alt="Mantuba" width="640" height="150" />
-          <img class="logo-dark" src="/images/logo-mantuba-putih.png" alt="" width="640" height="150" />
+          <img class="logo-dark" src="/images/logo-mantuba-putih.png" alt="" width="640" height="150" loading="lazy" decoding="async" />
         </a>
         <nav class="nav-desktop" aria-label="Menu utama">
           {nav.map((n) => <a href={n.href} aria-current={aktif(n.href) ? 'page' : undefined}>{n.label}</a>)}
         </nav>
+        {adaDonasi && <a href="#donasi" class="icon-btn btn-donate-head" data-donasi-buka aria-label="Donasi untuk Mantuba"><Icon name="heart" /></a>}
         <a href="/katalog/" class="icon-btn hide-mobile" aria-label="Cari buku"><Icon name="search" /></a>
         <button type="button" class="icon-btn theme-toggle" aria-label="Ganti mode terang/gelap">
           <Icon name="moon" class="icon-moon" /><Icon name="sun" class="icon-sun" />
@@ -146,6 +149,7 @@ const tahun = new Date().getFullYear();
               <li><a href="/tentang/#privasi">Privasi</a></li>
               <li><a href="/tentang/#kontak">Kontak</a></li>
               {lapor && <li><a href={lapor} rel="noopener" target="_blank">Laporkan kesalahan</a></li>}
+              {adaDonasi && <li><a href="#donasi" data-donasi-buka>Donasi</a></li>}
             </ul>
           </div>
         </div>
@@ -156,9 +160,13 @@ const tahun = new Date().getFullYear();
       </div>
     </footer>
 
+    <Donasi />
+
     <script>
       import { initShell } from '../scripts/shell';
+      import { initDonasi } from '../scripts/donasi';
       initShell();
+      initDonasi();
     </script>
   </body>
 </html>

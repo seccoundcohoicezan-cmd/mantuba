@@ -5,7 +5,7 @@ import Cover from '../../components/Cover.astro';
 import Icon from '../../components/Icon.astro';
 import {
   semuaBuku, tersedia, urlBuku, tautanLapor, formatTanggal,
-  JENJANG, KATEGORI_LABEL, KESULITAN_LABEL, type Buku,
+  JENJANG, KATEGORI_LABEL, KESULITAN_LABEL, donasi, type Buku,
 } from '../../lib/buku';
 
 export async function getStaticPaths() {
@@ -27,6 +27,7 @@ const { Content } = await render(buku);
 const urlPenuh = new URL(urlBuku(buku), Astro.site).toString();
 const lapor = tautanLapor(d.judul, urlPenuh);
 const info = JENJANG[d.jenjang];
+const don = donasi();
 const fakta = [
   ['Penerjemah', d.penerjemah],
   ['Penerbit', d.penerbit],
@@ -126,6 +127,14 @@ const deskripsi = ada
           <p>Ringkasan ini pintu masuk, bukan pengganti. Dapatkan buku aslinya di toko buku, perpustakaan kampus, atau pinjam dari sesama kader.</p>
           {d.tautan_buku_asli && <a class="btn btn-primary btn-sm" href={d.tautan_buku_asli} target="_blank" rel="noopener">Cari buku aslinya</a>}
         </section>
+
+        {don && (
+          <section class="block block-donate no-print" aria-labelledby="h-donasi">
+            <h2 id="h-donasi"><Icon name="heart" /> {don.judul}</h2>
+            {don.pesan && <p>{don.pesan}</p>}
+            <button type="button" class="btn btn-accent btn-sm" data-donasi-buka>{don.tombol}</button>
+          </section>
+        )}
 
         {ada && (
           <div class="credit">

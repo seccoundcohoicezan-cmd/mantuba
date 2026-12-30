@@ -11,11 +11,14 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "cms": "npx decap-server",
+    "start": "node server/index.mjs",
+    "admin": "node server/cli.mjs",
     "test:links": "node scripts/check-links.mjs",
-    "test": "npm run build && npm run test:links"
+    "test:server": "node --test server/test/*.test.mjs",
+    "test": "npm run build && npm run test:links && npm run test:server"
   },
   "dependencies": {
-    "astro": "6.4.8"
+    "astro": "6.4.8",
+    "js-yaml": "4.1.1"
   }
 }

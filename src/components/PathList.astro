@@ -1,19 +1,20 @@
 ---
 import Cover from './Cover.astro';
 import { type Buku, tersedia, urlBuku, KATEGORI_LABEL } from '../lib/buku';
-interface Props { list: Buku[] }
-const { list } = Astro.props;
+interface Props { list: Buku[]; level?: 2 | 3 }
+const { list, level = 2 } = Astro.props;
+const H = `h${level}`;
 ---
 <ol class="path">
   {list.map((b, i) => {
     const ada = tersedia(b);
     return (
       <li>
-        <a class="path-item" href={urlBuku(b)} data-book={b.id}>
+        <a class="path-item" href={urlBuku(b)} data-book={b.id} data-lv={b.data.jenjang}>
           <span class="path-num" aria-hidden="true">{i + 1}</span>
           <Cover buku={b} />
           <div>
-            <h3>{b.data.judul}</h3>
+            <H class="path-title">{b.data.judul}</H>
             <p>
               {[b.data.penulis, b.data.kategori ? KATEGORI_LABEL[b.data.kategori] : '', ada && b.data.estimasi_baca ? `${b.data.estimasi_baca} menit` : '']
                 .filter(Boolean).join(' · ')}

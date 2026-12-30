@@ -22,7 +22,7 @@ const jenjang = (Object.keys(JENJANG) as Jenjang[]).map((j) => {
     <div class="wrap hero-grid">
       <div>
         <img class="hero-logo logo-light" src="/images/logo-mantuba.png" alt="Mantuba" width="640" height="150" fetchpriority="high" />
-        <img class="hero-logo logo-dark" src="/images/logo-mantuba-putih.png" alt="Mantuba" width="640" height="150" />
+        <img class="hero-logo logo-dark" src="/images/logo-mantuba-putih.png" alt="Mantuba" width="640" height="150" loading="lazy" decoding="async" />
         <p class="eyebrow">Manhaj Tugas Baca KAMMI</p>
         <h1>{site.tagline}</h1>
         <p class="lead">
@@ -69,7 +69,7 @@ const jenjang = (Object.keys(JENJANG) as Jenjang[]).map((j) => {
       </div>
       <div class="levels">
         {jenjang.map((x, i) => (
-          <a class:list={['level-card', { 'is-featured': i === 0 }]} href={`/kurikulum/${x.j.toLowerCase()}/`}>
+          <a class:list={['level-card', { 'is-featured': i === 0 }]} data-lv={x.j} href={`/kurikulum/${x.j.toLowerCase()}/`}>
             <span class="lv">{x.j}</span>
             <h3>{x.tingkat}</h3>
             <p>{x.ringkas}</p>

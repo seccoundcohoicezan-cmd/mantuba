@@ -31,7 +31,7 @@ const grup = (Object.keys(JENJANG) as Jenjang[]).map((j) => ({ j, ...JENJANG[j],
             <div class="progress" role="progressbar" aria-label={`Progres baca ${g.j}`} aria-valuemin="0" data-progress={g.list.map((b) => b.id).join(',')}><i></i></div>
           </div>
         </div>
-        <PathList list={g.list} />
+        <PathList list={g.list} level={3} />
       </section>
     ))}
   </div>

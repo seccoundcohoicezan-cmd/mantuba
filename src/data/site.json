@@ -8,5 +8,18 @@
   "lapor_whatsapp": "",
   "lapor_formulir": "",
   "email_kontak": "",
-  "instagram": ""
+  "instagram": "",
+  "donasi": {
+    "aktif": false,
+    "judul": "Dukung Mantuba tetap gratis",
+    "pesan": "Mantuba gratis untuk semua kader. Donasimu membantu biaya server, penyusunan, dan pemeriksaan ringkasan buku.",
+    "tombol": "Donasi sekarang",
+    "rekening": [],
+    "qris": "",
+    "tautan": "",
+    "label_tautan": "Donasi online",
+    "konfirmasi_whatsapp": "",
+    "muncul_setelah_detik": 25,
+    "jeda_hari": 3
+  }
 }

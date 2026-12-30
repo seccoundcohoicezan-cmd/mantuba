@@ -1,5 +1,5 @@
 // Service worker sederhana: halaman = network-first (fallback cache), aset = cache-first.
-const V = 'mantuba-v1';
+const V = 'mantuba-v2';
 const PRECACHE = ['/', '/katalog/', '/kurikulum/', '/mulai/', '/images/logo-mantuba.png', '/images/logo-mantuba-putih.png'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(V).then((c) => c.addAll(PRECACHE)).then(() => self.skipWaiting()));
@@ -12,7 +12,7 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   const url = new URL(req.url);
-  if (req.method !== 'GET' || url.origin !== location.origin || url.pathname.startsWith('/admin')) return;
+  if (req.method !== 'GET' || url.origin !== location.origin || url.pathname.startsWith('/admin') || url.pathname.startsWith('/api/')) return;
   if (req.mode === 'navigate') {
     e.respondWith(
       fetch(req)

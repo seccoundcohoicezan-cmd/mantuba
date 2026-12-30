@@ -79,3 +79,30 @@ export function formatTanggal(d?: Date | null): string {
   if (!d) return '';
   return new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }).format(d);
 }
+
+export interface Rekening { bank: string; nomor: string; atas_nama: string }
+export interface Donasi {
+  aktif: boolean; judul: string; pesan: string; tombol: string;
+  rekening: Rekening[]; qris: string; tautan: string; label_tautan: string;
+  konfirmasi_whatsapp: string; muncul_setelah_detik: number; jeda_hari: number;
+}
+
+/** Pengaturan donasi; null bila nonaktif atau belum ada satu pun cara donasi yang diisi. */
+export function donasi(): Donasi | null {
+  const raw = (site as { donasi?: Partial<Donasi> }).donasi ?? {};
+  const d: Donasi = {
+    aktif: Boolean(raw.aktif),
+    judul: raw.judul || 'Dukung Mantuba tetap gratis',
+    pesan: raw.pesan || '',
+    tombol: raw.tombol || 'Donasi sekarang',
+    rekening: (raw.rekening ?? []).filter((r) => r && r.nomor),
+    qris: raw.qris || '',
+    tautan: raw.tautan || '',
+    label_tautan: raw.label_tautan || 'Donasi online',
+    konfirmasi_whatsapp: (raw.konfirmasi_whatsapp || '').replace(/[^0-9]/g, ''),
+    muncul_setelah_detik: Number(raw.muncul_setelah_detik ?? 25),
+    jeda_hari: Number(raw.jeda_hari ?? 3),
+  };
+  if (!d.aktif || (!d.rekening.length && !d.qris && !d.tautan)) return null;
+  return d;
+}

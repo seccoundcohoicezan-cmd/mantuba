@@ -1,0 +1,53 @@
+---
+// Popup donasi (muncul dari bawah layar) + jendela detail cara donasi. Hanya dirender bila donasi aktif.
+import Icon from './Icon.astro';
+import { donasi } from '../lib/buku';
+const d = donasi();
+const wa = d?.konfirmasi_whatsapp
+  ? `https://wa.me/${d.konfirmasi_whatsapp}?text=${encodeURIComponent("Assalamu'alaikum, saya sudah berdonasi untuk Mantuba. Berikut bukti transfernya:")}`
+  : '';
+---
+{d && (
+  <>
+    <aside class="donate-pop no-print" id="donasi-pop" aria-labelledby="donasi-pop-h" hidden
+      data-delay={d.muncul_setelah_detik} data-jeda={d.jeda_hari}>
+      <span class="donate-pop-icon" aria-hidden="true"><Icon name="heart" /></span>
+      <div class="donate-pop-text">
+        <p id="donasi-pop-h"><strong>{d.judul}</strong></p>
+        {d.pesan && <p class="muted">{d.pesan}</p>}
+      </div>
+      <div class="donate-pop-actions">
+        <button type="button" class="btn btn-accent btn-sm" data-donasi-buka>{d.tombol}</button>
+        <button type="button" class="btn btn-sm donate-later" data-donasi-tutup>Nanti saja</button>
+      </div>
+      <button type="button" class="donate-x" data-donasi-tutup aria-label="Tutup ajakan donasi">×</button>
+    </aside>
+
+    <dialog class="donate-dialog" id="donasi" aria-labelledby="donasi-h">
+      <form method="dialog" class="donate-dialog-close"><button class="icon-btn" aria-label="Tutup"><Icon name="close" /></button></form>
+      <p class="eyebrow">Donasi</p>
+      <h2 id="donasi-h">{d.judul}</h2>
+      {d.pesan && <p class="muted">{d.pesan}</p>}
+      {d.rekening.length > 0 && (
+        <ul class="donate-accounts">
+          {d.rekening.map((r) => (
+            <li>
+              <div><small>{r.bank}</small><b class="donate-num">{r.nomor}</b>{r.atas_nama && <span>a.n. {r.atas_nama}</span>}</div>
+              <button type="button" class="btn btn-sm" data-salin={r.nomor.replace(/\s/g, '')}>Salin</button>
+            </li>
+          ))}
+        </ul>
+      )}
+      {d.qris && (
+        <figure class="donate-qris">
+          <img src={d.qris} alt="Kode QRIS donasi Mantuba" width="320" height="320" loading="lazy" decoding="async" />
+          <figcaption>Pindai QRIS dengan aplikasi bank atau dompet digital apa pun.</figcaption>
+        </figure>
+      )}
+      <div class="btn-row">
+        {d.tautan && <a class="btn btn-primary" href={d.tautan} target="_blank" rel="noopener">{d.label_tautan}</a>}
+        {wa && <a class="btn" href={wa} target="_blank" rel="noopener">Konfirmasi via WhatsApp</a>}
+      </div>
+    </dialog>
+  </>
+)}

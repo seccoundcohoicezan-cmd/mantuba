@@ -5,6 +5,8 @@ import { defineConfig, passthroughImageService } from 'astro/config';
 export default defineConfig({
   site: process.env.SITE_URL || 'https://mantuba.com',
   trailingSlash: 'ignore',
+  // ASTRO_OUT_DIR dipakai server admin: build ke folder sementara lalu ditukar atomik.
+  outDir: process.env.ASTRO_OUT_DIR || './dist',
   build: { format: 'directory' },
   image: { service: passthroughImageService() },
   prefetch: { prefetchAll: false, defaultStrategy: 'hover' },

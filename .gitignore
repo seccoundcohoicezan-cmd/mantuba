@@ -6,3 +6,6 @@ dist/
 !.env.example
 .DS_Store
 npm-debug.log*
+server-data/
+.dist-next/
+.dist-old/

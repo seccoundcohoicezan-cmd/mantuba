@@ -21,7 +21,7 @@ import { JENJANG, type Jenjang } from '../lib/buku';
       <h2 id="h-urutan">Urutan baca</h2>
       <div class="levels mulai-levels" style="grid-template-columns:1fr">
         {(Object.keys(JENJANG) as Jenjang[]).map((j, i) => (
-          <a class:list={['level-card', { 'is-featured': i === 0 }]} href={`/kurikulum/${j.toLowerCase()}/`}>
+          <a class:list={['level-card', { 'is-featured': i === 0 }]} data-lv={j} href={`/kurikulum/${j.toLowerCase()}/`}>
             <span class="lv">{j}</span>
             <h3>{JENJANG[j].tingkat}</h3>
             <p>{JENJANG[j].ringkas}</p>

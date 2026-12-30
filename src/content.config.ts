@@ -19,6 +19,8 @@ const buku = defineCollection({
     kesulitan: z.enum(['dasar', 'menengah', 'lanjut']).default('dasar'),
     estimasi_baca: z.coerce.number().int().min(0).nullish().transform((v) => v ?? 0),
     status: z.enum(['tersedia', 'segera']).default('segera'),
+    // Tahap redaksi di panel admin (draf → review). Tidak tampil ke pembaca.
+    tahap: z.enum(['draf', 'review']).default('draf'),
     urutan: z.coerce.number().int().min(0).default(99),
     penyusun: teksOpsional,
     editor: teksOpsional,
